@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Woodheart Cafe — Collage Builder</title>
+
+  <!-- Tailwind solo para layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-shell">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="flex items-center gap-3">
+      <div class="logo-icon"></div>
+      <div>
+        <div class="app-title">Collage Creator</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button id="btnSaveConfig" class="btn-primary">Guardar configuración</button>
+      <button id="btnReset" class="btn-ghost">Reset</button>
+    </div>
+  </header>
+
+  <div class="md:flex md:items-start">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h3 class="sidebar-title">Controles</h3>
+
+      <div class="control-group">
+        <label class="label" for="inputTitle">Título del Collage</label>
+        <input id="inputTitle" class="input-text" placeholder="Inserte el texto aquí">
+      </div>
+
+      <div class="control-group">
+        <label class="label">Fondo</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button data-bg="solid" class="btn-bg-choice">Sólido</button>
+          <button data-bg="grad-a" class="btn-bg-choice">Verano</button>
+          <button data-bg="grad-b" class="btn-bg-choice">Primavera</button>
+          <button data-bg="grad-c" class="btn-bg-choice">Otoño</button>
+          <button data-bg="grad-d" class="btn-bg-choice">Amanecer</button>
+          <button data-bg="grad-e" class="btn-bg-choice">Nocturno</button>
+        </div>
+      </div>
+
+      <div id="solidColorPicker" class="control-group">
+        <label class="label" for="solidColorInput">Color Sólido</label>
+        <input type="color" id="solidColorInput" class="input-color" value="#f8fafc">
+      </div>
+
+      <div id="gradientColorPicker" class="control-group" style="display: none;">
+        <label class="label">Colores del Degradado</label>
+        <div class="flex gap-2">
+          <input type="color" id="gradientColorInput1" class="input-color" value="#ffe3ec">
+          <input type="color" id="gradientColorInput2" class="input-color" value="#f0e9ff">
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="label" for="imgUpload">Cargar imágenes (personajes)</label>
+        <input id="imgUpload" type="file" accept="image/*" multiple>
+        <div id="uploadedCount" class="text-muted mt-1">0 imágenes</div>
+      </div>
+
+      <div class="control-group">
+        <label class="label">Opciones</label>
+        <div class="flex gap-2">
+          <button id="btnExport" class="btn-ghost">Exportar Imagen</button>
+          <button id="btnClear" class="btn-ghost">Limpiar todo</button>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Nota:</strong> Las imágenes cargadas se pueden mover y redimensionar. La configuración se guarda en <code>localStorage</code>.
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="flex-1 content-wrap">
+      <div id="canvasCard" class="collage-canvas">
+        <div id="collageTitle" class="collage-title">Tu título aquí</div>
+
+        <!-- stage: where images are absolutely placed -->
+        <div id="stage" class="stage">
+          <!-- images appended here dynamically -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    Creado por <a href="https://github.com/FeithNoir" target="_blank">FeithNoir</a> — Woodheart Cafe Collage Builder
+  </footer>
+
+  <!-- JS -->
+  <script src="main.js"></script>
+</body>
+</html>
